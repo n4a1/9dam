@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>discord.gg/uaee</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Courier New', Courier, monospace;
+      color: red;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      background: url('https://cdn.discordapp.com/attachments/1403749546219143198/1403754793050312855/image.png?ex=6898b407&is=68976287&hm=2546e4f4020a581eabe37d4f1bec06f16d4d3d6428a533906435ff1dc7b2e5af&') no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    #intro-video {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      z-index: 10;
+      background: black;
+    }
+
+    #bg-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      min-width: 100%;
+      min-height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    #main-content {
+      display: none; /* Hide until intro video ends */
+      flex-direction: column;
+      align-items: center;
+      z-index: 1;
+      position: relative;
+    }
+
+    #top-video {
+      width: 300px;
+      height: 300px;
+      object-fit: cover;
+      margin-bottom: 20px;
+      border-radius: 10px;
+    }
+
+    .info {
+      font-size: 1.4em;
+      text-shadow: 0 0 8px red, 0 0 15px red, 0 0 25px red;
+      letter-spacing: 2px;
+    }
+
+    .text {
+      font-size: 3em;
+      text-shadow: 0 0 10px red;
+      letter-spacing: 5px;
+      margin-top: 2vh;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Intro Fullscreen Video -->
+  <video id="intro-video" autoplay muted playsinline>
+    <source src="https://cdn.discordapp.com/attachments/1397354697173504172/1403755314179735723/3354ycgwh1.mp4?ex=6898b483&is=68976303&hm=dd8e4950c368a346298bf1c35952d48a437daceb2b99be8ab81d91f6ddf289f4&" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <div id="main-content">
+
+    <!-- Background Video -->
+    <video id="bg-video" autoplay muted loop playsinline>
+      <source src="https://cdn.discordapp.com/attachments/1190268487302656021/1402225485639057460/filtered-4DCCACCF-3626-4119-BECC-F215EB2DEBCD.mov?ex=689323bf&is=6891d23f&hm=c1b4cdc0c5b908466c3615ef2e6a55322fbd5fcfb08dcc3412859a3c6098ac7c&" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+
+    <!-- New Square Video Above IP Info -->
+    <video id="top-video" autoplay muted loop playsinline>
+      <source src="https://cdn.discordapp.com/attachments/1403749546219143198/1403752926513725491/ScreenRecording_08-08-2025_15-45-20_1.mov?ex=6898b24a&is=689760ca&hm=f68f1e1a6a969ed39d37fcdf48efb4a8ae214b0f1845cf22cb54087be28a8dcd&" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+
+    <!-- IP Info Display -->
+    <div class="info" id="ip-info">
+      <strong>IP: <span id="ip"></span></strong><br>
+      <span><strong>City:</strong> <span id="city"></span></span><br>
+      <span><strong>Region:</strong> <span id="region"></span></span><br>
+      <span><strong>Country:</strong> <span id="country"></span></span><br>
+      <span><strong>Location:</strong> <span id="loc"></span></span><br>
+      <span><strong>Organization:</strong> <span id="org"></span></span><br>
+      <span><strong>Timezone:</strong> <span id="timezone"></span></span>
+    </div>
+
+    <!-- Footer Text -->
+    <div class="text">صدام يعود من جديد.
+
+    Fucked by n4a, yasi, xyn </div>
+
+  </div>
+
+  <script>
+    const introVideo = document.getElementById('intro-video');
+    const mainContent = document.getElementById('main-content');
+
+    introVideo.addEventListener('ended', () => {
+      introVideo.style.display = 'none';
+      mainContent.style.display = 'flex';
+
+      // Create audio element and start playing the song now
+      const audio = document.createElement('audio');
+      audio.autoplay = true;
+      audio.loop = true;
+      audio.src = "https://cdn.discordapp.com/attachments/1397354697173504172/1403755376146649098/koyty-gnh_24jRtdwL.mp4?ex=6898b492&is=68976312&hm=80fa1bdd3f8005d0bed6d0252e3d26d7d30806beb7c74b9c291f568bb9946d10&";
+      document.body.appendChild(audio);
+    });
+
+    // IP info fetch
+    fetch('https://ipinfo.io/json')
+      .then(response => response.json())
+      .then(data => {
+        document.getElementById("ip").textContent = data.ip;
+        document.getElementById("city").textContent = data.city;
+        document.getElementById("region").textContent = data.region;
+        document.getElementById("country").textContent = data.country;
+        document.getElementById("loc").textContent = data.loc;
+        document.getElementById("org").textContent = data.org;
+        document.getElementById("timezone").textContent = data.timezone;
+      });
+  </script>
+
+</body>
+</html>
